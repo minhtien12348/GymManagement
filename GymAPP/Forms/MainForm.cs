@@ -27,11 +27,11 @@ namespace GymAPP.Forms
 
         }
 
-        // 1. Khai báo một biến để lưu form đang hiển thị
+        //  Khai báo một biến để lưu form đang hiển thị
         private Form activeForm = null;
 
 
-        // 2. Tạo hàm để mở form con vào panelContent
+        // Tạo hàm để mở form con vào panelContent
         private void openChildForm(Form childForm)
         {
             // Nếu có form đang mở rồi thì đóng nó lại
@@ -52,8 +52,41 @@ namespace GymAPP.Forms
             childForm.Show();
         }
 
+
+        private void ResetAllButtons()
+        {
+            button1.Font = new Font(button1.Font, FontStyle.Regular);
+            button1.BackColor = SystemColors.GradientActiveCaption;
+
+            button2.Font = new Font(button2.Font, FontStyle.Regular);
+            button2.BackColor = SystemColors.GradientActiveCaption;
+
+            button3.Font = new Font(button3.Font, FontStyle.Regular);
+            button3.BackColor = SystemColors.GradientActiveCaption;
+
+            button4.Font = new Font(button4.Font, FontStyle.Regular);
+            button4.BackColor = SystemColors.GradientActiveCaption;
+
+            button5.Font = new Font(button5.Font, FontStyle.Regular);
+            button5.BackColor = SystemColors.GradientActiveCaption;
+
+            button6.Font = new Font(button6.Font, FontStyle.Regular);
+            button6.BackColor = SystemColors.GradientActiveCaption;
+
+           
+        }
+
+        // Làm đậm button được chọn
+        private void HighlightButton(Button button)
+        {
+            ResetAllButtons(); 
+            button.Font = new Font(button.Font, FontStyle.Bold); // Làm đậm chữ
+            button.BackColor = SystemColors.ControlDark; // Đổi màu nền đậm hơn
+        }
+
         private void button1_Click(object sender, EventArgs e)
         {
+            HighlightButton(button1);
             // Gọi hàm đã viết ở trên để mở MemberForm
             openChildForm(new MemberForm());
         }
@@ -62,26 +95,31 @@ namespace GymAPP.Forms
 
         private void button2_Click(object sender, EventArgs e)
         {
+            HighlightButton(button2);
             openChildForm(new MembershipForm());
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
+            HighlightButton(button3);
             openChildForm(new TrainingSessionForm());
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
+            HighlightButton(button4);
             openChildForm(new StatsForm());
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
+            HighlightButton(button5);
             openChildForm(new PackageForm());
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
+            HighlightButton(button6);
             openChildForm(new TrainerForm());
         }
 

@@ -15,5 +15,7 @@ namespace GymDAL.DAO
         void Add(Member member);
         void Update(Member member);
         void Delete(int id);
+
+        Task<List<Member>> SearchAsync(string keyword);
     }
 }

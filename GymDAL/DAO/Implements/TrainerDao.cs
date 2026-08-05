@@ -46,5 +46,24 @@ namespace GymDAL.DAO.Implements
             db.Trainers.Remove(t);
             db.SaveChanges();
         }
+
+        public async Task<List<Trainer>> SearchAsync(string keyword)
+        {
+            using var db = new GymDbContext();
+
+            if (string.IsNullOrWhiteSpace(keyword))
+                return await db.Trainers.ToListAsync();
+
+            keyword = keyword.Trim().ToLower();
+
+            return await db.Trainers
+                .Where(m =>
+                    m.FullName.ToLower().Contains(keyword) || 
+                    m.Phone.Contains(keyword))
+                .ToListAsync();
+
+
+        }
+
     }
 }

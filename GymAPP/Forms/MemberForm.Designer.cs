@@ -32,6 +32,7 @@
             dgvMember = new DataGridView();
             panel2 = new Panel();
             groupBox1 = new GroupBox();
+            btnClear = new Button();
             txtId = new TextBox();
             label2 = new Label();
             label6 = new Label();
@@ -42,16 +43,19 @@
             label1 = new Label();
             txtDoB = new TextBox();
             groupBox3 = new GroupBox();
-            btnClear = new Button();
             deleteMember = new Button();
             updateMember = new Button();
             addMember = new Button();
             panel1 = new Panel();
             panel3 = new Panel();
             panel5 = new Panel();
+            groupBox4 = new GroupBox();
+            txtSearch = new TextBox();
+            btnSearch = new Button();
             panel4 = new Panel();
             panel6 = new Panel();
             label3 = new Label();
+            button1 = new Button();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvMember).BeginInit();
             panel2.SuspendLayout();
@@ -60,6 +64,7 @@
             panel1.SuspendLayout();
             panel3.SuspendLayout();
             panel5.SuspendLayout();
+            groupBox4.SuspendLayout();
             panel4.SuspendLayout();
             panel6.SuspendLayout();
             SuspendLayout();
@@ -68,9 +73,9 @@
             // 
             groupBox2.Controls.Add(dgvMember);
             groupBox2.Dock = DockStyle.Fill;
-            groupBox2.Location = new Point(0, 0);
+            groupBox2.Location = new Point(0, 66);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(547, 320);
+            groupBox2.Size = new Size(547, 254);
             groupBox2.TabIndex = 17;
             groupBox2.TabStop = false;
             groupBox2.Text = "Danh sách học viên";
@@ -88,7 +93,7 @@
             dgvMember.ReadOnly = true;
             dgvMember.RowTemplate.Height = 25;
             dgvMember.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvMember.Size = new Size(541, 298);
+            dgvMember.Size = new Size(541, 232);
             dgvMember.TabIndex = 9;
             // 
             // panel2
@@ -119,6 +124,17 @@
             groupBox1.TabIndex = 16;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin học viên";
+            // 
+            // btnClear
+            // 
+            btnClear.ForeColor = Color.Black;
+            btnClear.Location = new Point(12, 288);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(72, 29);
+            btnClear.TabIndex = 7;
+            btnClear.Text = "Làm mới";
+            btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
             // 
             // txtId
             // 
@@ -210,17 +226,6 @@
             groupBox3.TabStop = false;
             groupBox3.Text = "Tác vụ";
             // 
-            // btnClear
-            // 
-            btnClear.ForeColor = Color.Black;
-            btnClear.Location = new Point(23, 320);
-            btnClear.Name = "btnClear";
-            btnClear.Size = new Size(116, 51);
-            btnClear.TabIndex = 7;
-            btnClear.Text = "Tải lại";
-            btnClear.UseVisualStyleBackColor = true;
-            btnClear.Click += btnClear_Click;
-            // 
             // deleteMember
             // 
             deleteMember.ForeColor = Color.Black;
@@ -278,11 +283,41 @@
             // panel5
             // 
             panel5.Controls.Add(groupBox2);
+            panel5.Controls.Add(groupBox4);
             panel5.Dock = DockStyle.Fill;
             panel5.Location = new Point(0, 0);
             panel5.Name = "panel5";
             panel5.Size = new Size(547, 320);
             panel5.TabIndex = 1;
+            // 
+            // groupBox4
+            // 
+            groupBox4.Controls.Add(button1);
+            groupBox4.Controls.Add(txtSearch);
+            groupBox4.Controls.Add(btnSearch);
+            groupBox4.Dock = DockStyle.Top;
+            groupBox4.Location = new Point(0, 0);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(547, 66);
+            groupBox4.TabIndex = 18;
+            groupBox4.TabStop = false;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(19, 25);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(278, 23);
+            txtSearch.TabIndex = 1;
+            // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(330, 19);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(80, 25);
+            btnSearch.TabIndex = 0;
+            btnSearch.Text = "Tìm kiếm";
+            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
             // 
             // panel4
             // 
@@ -313,6 +348,16 @@
             label3.Text = "Thông tin học viên";
             label3.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // button1
+            // 
+            button1.Location = new Point(441, 19);
+            button1.Name = "button1";
+            button1.Size = new Size(86, 37);
+            button1.TabIndex = 2;
+            button1.Text = "Hiện tất cả";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
             // MemberForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -334,6 +379,8 @@
             panel1.ResumeLayout(false);
             panel3.ResumeLayout(false);
             panel5.ResumeLayout(false);
+            groupBox4.ResumeLayout(false);
+            groupBox4.PerformLayout();
             panel4.ResumeLayout(false);
             panel6.ResumeLayout(false);
             ResumeLayout(false);
@@ -365,5 +412,9 @@
         private Panel panel4;
         private Panel panel6;
         private Label label3;
+        private GroupBox groupBox4;
+        private TextBox txtSearch;
+        private Button btnSearch;
+        private Button button1;
     }
 }

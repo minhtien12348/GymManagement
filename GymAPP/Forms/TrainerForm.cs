@@ -15,7 +15,7 @@ namespace GymAPP.Forms
             dgvTrainer.CellClick += dgvTrainer_CellClick;
 
 
-            
+
             ClearForm();
 
 
@@ -84,6 +84,12 @@ namespace GymAPP.Forms
             if (string.IsNullOrWhiteSpace(phone))
             {
                 error = "Số điện thoại không được để trống.";
+                return false;
+            }
+
+            if (phone.Length != 10)
+            {
+                error = "Số điện thoại phải đủ 10 chữ số.";
                 return false;
             }
 
@@ -195,6 +201,34 @@ namespace GymAPP.Forms
                 //Handled: đã được xử lí
                 e.Handled = true; //chặn không cho hiện lên màn, e: đối tượng chứa info sự kiện
             }
+        }
+
+        private async void btnSearch_Click(object sender, EventArgs e)
+        {
+            var keyword = txtSearch.Text.Trim();
+            var results = await _service.SearchAsync(keyword);
+
+            dgvTrainer.DataSource = null;
+            dgvTrainer.DataSource = results;
+
+
+            dgvTrainer.Columns["TrainerId"].HeaderText = "Mã HLV";
+            dgvTrainer.Columns["FullName"].HeaderText = "Họ tên";
+            dgvTrainer.Columns["Phone"].HeaderText = "Số điện thoại";
+            dgvTrainer.Columns["Email"].HeaderText = "Email";
+        }
+
+        private async void button1_Click(object sender, EventArgs e)
+        {
+            dgvTrainer.DataSource = null;
+            dgvTrainer.DataSource = await _service.GetAllAsync();
+
+
+
+            dgvTrainer.Columns["TrainerId"].HeaderText = "Mã HLV";
+            dgvTrainer.Columns["FullName"].HeaderText = "Họ tên";
+            dgvTrainer.Columns["Phone"].HeaderText = "Số điện thoại";
+            dgvTrainer.Columns["Email"].HeaderText = "Email";
         }
     }
 }

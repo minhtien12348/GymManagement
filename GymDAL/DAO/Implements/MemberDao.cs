@@ -5,14 +5,21 @@ using System.Text;
 using System.Threading.Tasks;
 using GymDAL.Entities;
 using Microsoft.EntityFrameworkCore;
-
+using GymDAL;
 
 
 namespace GymDAL.DAO.Implements
 {
     public class MemberDao : IMemberDao
     {
-       public List<Member> GetAll()
+        /*private readonly GymDbContext _db;
+
+        public MemberDao(GymDbContext db)
+        {
+            _db = db;
+        }*/
+
+        public List<Member> GetAll()
         {
             using var db = new GymDbContext();
             return db.Members.ToList();
@@ -54,6 +61,26 @@ namespace GymDAL.DAO.Implements
             if (m != null) 
                 db.Members.Remove(m);
                 db.SaveChanges() ;
+        }
+
+
+   
+
+
+        public async Task<List<Member>> SearchAsync(string keyword)
+        {
+
+            using var db = new GymDbContext();
+            if (string.IsNullOrWhiteSpace(keyword))
+                return await db.Members.ToListAsync();
+
+            keyword = keyword.Trim().ToLower();
+
+            return await db.Members
+                .Where(m =>
+                    m.FullName.ToLower().Contains(keyword) || //Kiểm tra xem tên gói tập có chứa từ khóa nhập hay không
+                    m.Phone.Contains(keyword))
+                .ToListAsync();
         }
 
 

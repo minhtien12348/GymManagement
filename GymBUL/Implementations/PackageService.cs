@@ -53,5 +53,10 @@ namespace GymBUL.Implementations
             _dao.Delete(id);
         }
 
+        public async Task<List<Package>> SearchAsync(string keyword)
+        {
+            return await _dao.SearchAsync(keyword);
+        }
+
     }
 }

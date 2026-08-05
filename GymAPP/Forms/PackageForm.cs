@@ -14,7 +14,7 @@ namespace GymAPP.Forms
             dgvPackages.CellClick += dgvPackages_CellClick;
 
 
-           
+
             ClearForm();
 
         }
@@ -25,7 +25,7 @@ namespace GymAPP.Forms
             if (e.RowIndex < 0) return;
             var row = dgvPackages.Rows[e.RowIndex];
 
-           txtId.Text = row.Cells["PackageId"].Value?.ToString() ?? "";
+            txtId.Text = row.Cells["PackageId"].Value?.ToString() ?? "";
             txtPkgName.Text = row.Cells["PackageName"].Value?.ToString() ?? "";
             txtDuration.Text = row.Cells["DurationDays"].Value?.ToString() ?? "";
             txtPrice.Text = row.Cells["Price"].Value?.ToString() ?? "";
@@ -48,7 +48,7 @@ namespace GymAPP.Forms
             dgvPackages.Columns["PackageName"].HeaderText = "Loại gói tập";
             dgvPackages.Columns["DurationDays"].HeaderText = "Số ngày diễn ra";
             dgvPackages.Columns["Price"].HeaderText = "Giá gói";
-           
+
 
 
         }
@@ -186,6 +186,32 @@ namespace GymAPP.Forms
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearForm();
+        }
+
+        private async void btnSearch_Click(object sender, EventArgs e)
+        {
+            var keyword = txtSearch.Text.Trim();
+            var results = await _service.SearchAsync(keyword);
+
+            dgvPackages.DataSource = null;
+            dgvPackages.DataSource = results;
+
+            dgvPackages.Columns["PackageId"].HeaderText = "Mã gói tập";
+            dgvPackages.Columns["PackageName"].HeaderText = "Loại gói tập";
+            dgvPackages.Columns["DurationDays"].HeaderText = "Số ngày diễn ra";
+            dgvPackages.Columns["Price"].HeaderText = "Giá gói";
+
+        }
+
+        private async void button1_Click(object sender, EventArgs e)
+        {
+            dgvPackages.DataSource = null;
+            dgvPackages.DataSource = await _service.GetAllAsync();
+
+            dgvPackages.Columns["PackageId"].HeaderText = "Mã gói tập";
+            dgvPackages.Columns["PackageName"].HeaderText = "Loại gói tập";
+            dgvPackages.Columns["DurationDays"].HeaderText = "Số ngày diễn ra";
+            dgvPackages.Columns["Price"].HeaderText = "Giá gói";
         }
     }
 }

@@ -53,6 +53,7 @@
             label7 = new Label();
             panel4 = new Panel();
             groupBox2 = new GroupBox();
+            info = new Label();
             label6 = new Label();
             label5 = new Label();
             label4 = new Label();
@@ -62,7 +63,6 @@
             groupBox3 = new GroupBox();
             panel2 = new Panel();
             label3 = new Label();
-            info = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvSessions).BeginInit();
             groupBox1.SuspendLayout();
             panel1.SuspendLayout();
@@ -196,7 +196,7 @@
             // 
             // txtSessionId
             // 
-            txtSessionId.Location = new Point(113, 24);
+            txtSessionId.Location = new Point(113, 40);
             txtSessionId.Name = "txtSessionId";
             txtSessionId.ReadOnly = true;
             txtSessionId.Size = new Size(59, 23);
@@ -334,6 +334,15 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "Thông tin chính";
             // 
+            // info
+            // 
+            info.AutoSize = true;
+            info.Location = new Point(108, 139);
+            info.Name = "info";
+            info.Size = new Size(102, 15);
+            info.TabIndex = 20;
+            info.Text = "hiển thị thông tin ";
+            // 
             // label6
             // 
             label6.AutoSize = true;
@@ -373,7 +382,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(11, 24);
+            label1.Location = new Point(11, 40);
             label1.Name = "label1";
             label1.Size = new Size(66, 15);
             label1.TabIndex = 15;
@@ -421,15 +430,6 @@
             label3.Text = "Theo dõi lịch tập cùng HLV";
             label3.TextAlign = ContentAlignment.MiddleCenter;
             label3.Click += label3_Click;
-            // 
-            // info
-            // 
-            info.AutoSize = true;
-            info.Location = new Point(108, 139);
-            info.Name = "info";
-            info.Size = new Size(102, 15);
-            info.TabIndex = 20;
-            info.Text = "hiển thị thông tin ";
             // 
             // TrainingSessionForm
             // 

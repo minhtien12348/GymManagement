@@ -109,16 +109,14 @@ namespace GymBUL.Implementations
         public List<Membership> GetActiveMemberships() => _membershipDao.GetActiveMemberships();
 
 
-        public void CancelMembership(int membershipId)
-        {
-            _membershipDao.Deactivate(membershipId);
-        }
+        
 
         public void Cancel(int membershipId)
         {
             _membershipDao.Delete(membershipId);
         }
 
+        //chuyển entity thành dto để form lấy
         public List<ActiveMemberForSessionDto> GetActiveMembersForSession()
         {
             var list = _membershipDao.GetActiveMemberships(); 
@@ -131,6 +129,64 @@ namespace GymBUL.Implementations
                 PackageName = m.Package.PackageName,
                 EndDate = m.EndDate
             }).ToList();
+        }
+
+        public void TransferMembershipWithTransaction(TransferMembershipDto dto)
+        {
+            // Mở kết nối Database
+            using var db = new GymDbContext();
+
+            // Bắt đầu Giao dịch (Sai 1 ly là hoàn tác toàn bộ)
+            using var tx = db.Database.BeginTransaction();
+
+            try
+            {
+                var now = DateTime.Now;
+
+                // 1. Tìm thẻ tập cũ của người cho
+                var oldMembership = db.Memberships
+                    .FirstOrDefault(m => m.MembershipId == dto.OldMembershipId && m.MemberId == dto.OldMemberId);
+
+                if (oldMembership == null || !oldMembership.IsActive || oldMembership.EndDate <= now)
+                {
+                    throw new Exception("Thẻ tập không tồn tại hoặc đã hết hạn, không thể chuyển nhượng.");
+                }
+
+                // Tính số ngày còn dư của thẻ cũ
+                TimeSpan remainingTime = oldMembership.EndDate - now;
+                if (remainingTime.TotalDays <= 0)
+                {
+                    throw new Exception("Thẻ không còn ngày dư để chuyển nhượng.");
+                }
+
+                // 2. KHÓA thẻ cũ lại (UPDATE)
+                oldMembership.IsActive = false;
+                oldMembership.EndDate = now; // Cắt thẻ ngay thời điểm hiện tại
+
+                // 3. TẠO thẻ mới cho người nhận (INSERT)
+                var newMembership = new Membership
+                {
+                    MemberId = dto.NewMemberId,
+                    PackageId = oldMembership.PackageId, // Giữ nguyên gói tập
+                    StartDate = now,
+                    EndDate = now.AddDays(remainingTime.TotalDays), // Cộng số ngày còn dư vào
+                    IsActive = true
+                };
+
+                db.Memberships.Add(newMembership);
+
+                // 4. Lưu tất cả thay đổi xuống Database
+                db.SaveChanges();
+
+                // 5. Nếu lưu thành công cả UPDATE và INSERT -> Xác nhận Giao dịch!
+                tx.Commit();
+            }
+            catch
+            {
+                // Nếu có bất kỳ lỗi nào (mất điện, lỗi SQL, tính toán sai...) -> Xóa bỏ mọi thay đổi!
+                tx.Rollback();
+                throw; // Ném lỗi văng lên màn hình cho người dùng biết
+            }
         }
 
 

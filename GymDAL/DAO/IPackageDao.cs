@@ -13,5 +13,8 @@ namespace GymDAL.DAO
         void Add(Package pkg);
         void Update(Package pkg);
         void Delete(int id);
+
+        Task<List<Package>> SearchAsync(string keyword);
+
     }
 }

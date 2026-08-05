@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            btnTransfer = new Button();
+            label5 = new Label();
             button1 = new Button();
             lblPricePreview = new Label();
             lblEndDatePreview = new Label();
@@ -57,6 +59,8 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnTransfer);
+            groupBox1.Controls.Add(label5);
             groupBox1.Controls.Add(button1);
             groupBox1.Controls.Add(lblPricePreview);
             groupBox1.Controls.Add(lblEndDatePreview);
@@ -76,9 +80,30 @@
             groupBox1.Text = "Hãy đăng kí gói tập";
             groupBox1.Enter += groupBox1_Enter;
             // 
+            // btnTransfer
+            // 
+            btnTransfer.Location = new Point(236, 313);
+            btnTransfer.Name = "btnTransfer";
+            btnTransfer.Size = new Size(106, 50);
+            btnTransfer.TabIndex = 12;
+            btnTransfer.Text = "Chuyển nhượng thẻ";
+            btnTransfer.UseVisualStyleBackColor = true;
+            btnTransfer.Click += btnTransfer_Click;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Franklin Gothic Demi Cond", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.ForeColor = SystemColors.MenuHighlight;
+            label5.Location = new Point(36, 29);
+            label5.Name = "label5";
+            label5.Size = new Size(201, 37);
+            label5.TabIndex = 11;
+            label5.Text = "FITNESS CENTER";
+            // 
             // button1
             // 
-            button1.Location = new Point(211, 274);
+            button1.Location = new Point(131, 313);
             button1.Name = "button1";
             button1.Size = new Size(85, 34);
             button1.TabIndex = 10;
@@ -89,7 +114,7 @@
             // lblPricePreview
             // 
             lblPricePreview.AutoSize = true;
-            lblPricePreview.Location = new Point(28, 205);
+            lblPricePreview.Location = new Point(31, 265);
             lblPricePreview.Name = "lblPricePreview";
             lblPricePreview.Size = new Size(64, 15);
             lblPricePreview.TabIndex = 9;
@@ -98,7 +123,7 @@
             // lblEndDatePreview
             // 
             lblEndDatePreview.AutoSize = true;
-            lblEndDatePreview.Location = new Point(162, 205);
+            lblEndDatePreview.Location = new Point(165, 265);
             lblEndDatePreview.Name = "lblEndDatePreview";
             lblEndDatePreview.Size = new Size(116, 15);
             lblEndDatePreview.TabIndex = 8;
@@ -107,7 +132,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(14, 145);
+            label3.Location = new Point(17, 205);
             label3.Name = "label3";
             label3.Size = new Size(78, 15);
             label3.TabIndex = 7;
@@ -116,7 +141,7 @@
             // cboPackage
             // 
             cboPackage.FormattingEnabled = true;
-            cboPackage.Location = new Point(110, 92);
+            cboPackage.Location = new Point(113, 152);
             cboPackage.Name = "cboPackage";
             cboPackage.Size = new Size(199, 23);
             cboPackage.TabIndex = 6;
@@ -125,7 +150,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(33, 95);
+            label2.Location = new Point(36, 155);
             label2.Name = "label2";
             label2.Size = new Size(45, 15);
             label2.TabIndex = 5;
@@ -134,7 +159,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(27, 39);
+            label1.Location = new Point(30, 99);
             label1.Name = "label1";
             label1.Size = new Size(65, 15);
             label1.TabIndex = 4;
@@ -142,7 +167,7 @@
             // 
             // btnRegister
             // 
-            btnRegister.Location = new Point(27, 274);
+            btnRegister.Location = new Point(10, 313);
             btnRegister.Name = "btnRegister";
             btnRegister.Size = new Size(85, 34);
             btnRegister.TabIndex = 3;
@@ -152,7 +177,7 @@
             // 
             // dtpStartDate
             // 
-            dtpStartDate.Location = new Point(110, 145);
+            dtpStartDate.Location = new Point(113, 205);
             dtpStartDate.Name = "dtpStartDate";
             dtpStartDate.Size = new Size(199, 23);
             dtpStartDate.TabIndex = 2;
@@ -160,7 +185,7 @@
             // cboMember
             // 
             cboMember.FormattingEnabled = true;
-            cboMember.Location = new Point(110, 36);
+            cboMember.Location = new Point(113, 96);
             cboMember.Name = "cboMember";
             cboMember.Size = new Size(152, 23);
             cboMember.TabIndex = 0;
@@ -176,6 +201,7 @@
             dgvMemberships.RowTemplate.Height = 25;
             dgvMemberships.Size = new Size(527, 372);
             dgvMemberships.TabIndex = 1;
+            dgvMemberships.CellContentClick += dgvMemberships_CellContentClick;
             // 
             // groupBox2
             // 
@@ -279,5 +305,7 @@
         private Label lblEndDatePreview;
         private Label lblPricePreview;
         private Button button1;
+        private Label label5;
+        private Button btnTransfer;
     }
 }

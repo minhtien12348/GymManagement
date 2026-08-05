@@ -36,6 +36,7 @@
             groupBox1 = new GroupBox();
             panel2 = new Panel();
             label3 = new Label();
+            label2 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvActiveMembers).BeginInit();
             panel1.SuspendLayout();
             panel3.SuspendLayout();
@@ -54,7 +55,7 @@
             // lblActive
             // 
             lblActive.AutoSize = true;
-            lblActive.Location = new Point(86, 46);
+            lblActive.Location = new Point(141, 69);
             lblActive.Name = "lblActive";
             lblActive.Size = new Size(97, 15);
             lblActive.TabIndex = 1;
@@ -84,6 +85,7 @@
             // 
             // panel3
             // 
+            panel3.Controls.Add(label2);
             panel3.Controls.Add(lblActive);
             panel3.Controls.Add(groupBox1);
             panel3.Dock = DockStyle.Fill;
@@ -95,7 +97,7 @@
             // groupBox1
             // 
             groupBox1.Controls.Add(dgvActiveMembers);
-            groupBox1.Location = new Point(86, 97);
+            groupBox1.Location = new Point(99, 108);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(729, 335);
             groupBox1.TabIndex = 3;
@@ -121,6 +123,17 @@
             label3.TabIndex = 1;
             label3.Text = "Hội viên đang hoạt động";
             label3.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Franklin Gothic Demi Cond", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
+            label2.ForeColor = SystemColors.MenuHighlight;
+            label2.Location = new Point(12, 15);
+            label2.Name = "label2";
+            label2.Size = new Size(201, 37);
+            label2.TabIndex = 4;
+            label2.Text = "FITNESS CENTER";
             // 
             // StatsForm
             // 
@@ -153,5 +166,6 @@
         private GroupBox groupBox1;
         private Label label3;
         private Panel panel3;
+        private Label label2;
     }
 }

@@ -60,6 +60,7 @@ namespace GymAPP.Forms
         }
 
         //căn chỉnh tên cột và định dạng cột hiển thị lên datagridview
+        //xóa
         private void LoadGrid(List<TrainingSession> data)
         {
             dgvSessions.AutoGenerateColumns = false;

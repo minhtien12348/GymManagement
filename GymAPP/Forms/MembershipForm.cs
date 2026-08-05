@@ -75,6 +75,7 @@ namespace GymAPP.Forms
             dgvMemberships.DataSource = list.Select(x => new
             {
                 x.MembershipId,
+                x.MemberId,
                 Member = x.Member.FullName,
                 Package = x.Package.PackageName,
                 x.StartDate,
@@ -92,6 +93,8 @@ namespace GymAPP.Forms
             dgvMemberships.Columns["StartDate"].HeaderText = "Ngày bắt đầu";
             dgvMemberships.Columns["EndDate"].HeaderText = "Ngày kết thúc";
             dgvMemberships.Columns["Status"].HeaderText = "Trạng thái";
+            dgvMemberships.Columns["MemberId"].Visible = false;
+
 
             // format ngày cho đẹp
             dgvMemberships.Columns["StartDate"].DefaultCellStyle.Format = "dd/MM/yyyy";
@@ -188,6 +191,58 @@ namespace GymAPP.Forms
             _membershipService.Cancel(id);
             await LoadMembershipGridAsync();
             MessageBox.Show("Đã huỷ (đã xoá khỏi hệ thống).");
+        }
+
+        private void dgvMemberships_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private async void btnTransfer_Click(object sender, EventArgs e)
+        {
+            // 1. Kiểm tra xem người dùng đã chọn thẻ cũ dưới bảng chưa
+            if (dgvMemberships.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng click chọn một thẻ tập dưới danh sách để chuyển nhượng!");
+                return;
+            }
+            // 2. Kiểm tra xem đã chọn người nhận ở Combobox chưa
+            if (cboMember.SelectedValue == null)
+            {
+                MessageBox.Show("Vui lòng chọn tên người nhận ở ô Chọn Hội Viên!");
+                return;
+            }
+            // Lấy thông tin ID từ giao diện
+            int oldMembershipId = Convert.ToInt32(dgvMemberships.CurrentRow.Cells["MembershipId"].Value);
+            int oldMemberId = Convert.ToInt32(dgvMemberships.CurrentRow.Cells["MemberId"].Value);
+            int newMemberId = (int)cboMember.SelectedValue;
+            // Chặn nếu tự chuyển thẻ cho chính mình
+            if (oldMemberId == newMemberId)
+            {
+                MessageBox.Show("Không thể chuyển nhượng thẻ cho chính mình được!");
+                return;
+            }
+            var ok = MessageBox.Show("Bạn có chắc chắn muốn chuyển thẻ này không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (ok != DialogResult.Yes) return;
+            try
+            {
+                // 3. Đóng gói dữ liệu vào DTO và gọi hàm Transaction vừa viết ban nãy
+                var dto = new TransferMembershipDto
+                {
+                    OldMembershipId = oldMembershipId,
+                    OldMemberId = oldMemberId,
+                    NewMemberId = newMemberId
+                };
+                _membershipService.TransferMembershipWithTransaction(dto);
+                // 4. Nếu code chạy mượt mà qua đây (không bị Rollback), báo thành công và load lại bảng
+                MessageBox.Show("Chuyển nhượng thẻ thành công tuyệt đối!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                await LoadMembershipGridAsync();
+            }
+            catch (Exception ex)
+            {
+                // Nếu Transaction bị lỗi (thẻ hết hạn, lỗi DB...), nó sẽ nhảy vào đây
+                MessageBox.Show("Lỗi chuyển nhượng: " + ex.Message, "Thất bại", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

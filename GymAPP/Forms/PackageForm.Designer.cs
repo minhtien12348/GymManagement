@@ -45,42 +45,48 @@
             panel1 = new Panel();
             panel4 = new Panel();
             groupBox2 = new GroupBox();
+            groupBox3 = new GroupBox();
+            button1 = new Button();
+            txtSearch = new TextBox();
+            btnSearch = new Button();
             panel3 = new Panel();
             panel2 = new Panel();
             label5 = new Label();
+            label6 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvPackages).BeginInit();
             groupBox1.SuspendLayout();
             panel1.SuspendLayout();
             panel4.SuspendLayout();
             groupBox2.SuspendLayout();
+            groupBox3.SuspendLayout();
             panel3.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
             // 
             // txtPkgName
             // 
-            txtPkgName.Location = new Point(137, 97);
+            txtPkgName.Location = new Point(110, 123);
             txtPkgName.Name = "txtPkgName";
-            txtPkgName.Size = new Size(66, 23);
+            txtPkgName.Size = new Size(106, 23);
             txtPkgName.TabIndex = 0;
             // 
             // txtDuration
             // 
-            txtDuration.Location = new Point(137, 146);
+            txtDuration.Location = new Point(110, 172);
             txtDuration.Name = "txtDuration";
-            txtDuration.Size = new Size(66, 23);
+            txtDuration.Size = new Size(106, 23);
             txtDuration.TabIndex = 1;
             // 
             // txtPrice
             // 
-            txtPrice.Location = new Point(137, 194);
+            txtPrice.Location = new Point(110, 220);
             txtPrice.Name = "txtPrice";
-            txtPrice.Size = new Size(66, 23);
+            txtPrice.Size = new Size(106, 23);
             txtPrice.TabIndex = 2;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(9, 256);
+            btnAdd.Location = new Point(137, 306);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(96, 29);
             btnAdd.TabIndex = 3;
@@ -90,7 +96,7 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(119, 256);
+            btnUpdate.Location = new Point(12, 362);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(84, 29);
             btnUpdate.TabIndex = 4;
@@ -100,7 +106,7 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(21, 318);
+            btnDelete.Location = new Point(12, 306);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(84, 29);
             btnDelete.TabIndex = 5;
@@ -110,7 +116,7 @@
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(137, 318);
+            btnClear.Location = new Point(48, 259);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(84, 29);
             btnClear.TabIndex = 6;
@@ -127,11 +133,12 @@
             dgvPackages.Location = new Point(3, 19);
             dgvPackages.Name = "dgvPackages";
             dgvPackages.RowTemplate.Height = 25;
-            dgvPackages.Size = new Size(543, 381);
+            dgvPackages.Size = new Size(543, 304);
             dgvPackages.TabIndex = 7;
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(label6);
             groupBox1.Controls.Add(btnClear);
             groupBox1.Controls.Add(label4);
             groupBox1.Controls.Add(btnDelete);
@@ -155,7 +162,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(9, 202);
+            label4.Location = new Point(22, 228);
             label4.Name = "label4";
             label4.Size = new Size(24, 15);
             label4.TabIndex = 13;
@@ -164,7 +171,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(9, 149);
+            label3.Location = new Point(22, 175);
             label3.Name = "label3";
             label3.Size = new Size(56, 15);
             label3.TabIndex = 12;
@@ -173,7 +180,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(9, 100);
+            label2.Location = new Point(22, 126);
             label2.Name = "label2";
             label2.Size = new Size(69, 15);
             label2.TabIndex = 11;
@@ -182,7 +189,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(9, 50);
+            label1.Location = new Point(22, 76);
             label1.Name = "label1";
             label1.Size = new Size(64, 15);
             label1.TabIndex = 10;
@@ -190,10 +197,10 @@
             // 
             // txtId
             // 
-            txtId.Location = new Point(137, 47);
+            txtId.Location = new Point(110, 73);
             txtId.Name = "txtId";
             txtId.ReadOnly = true;
-            txtId.Size = new Size(66, 23);
+            txtId.Size = new Size(106, 23);
             txtId.TabIndex = 9;
             // 
             // panel1
@@ -210,6 +217,7 @@
             // panel4
             // 
             panel4.Controls.Add(groupBox2);
+            panel4.Controls.Add(groupBox3);
             panel4.Dock = DockStyle.Fill;
             panel4.Location = new Point(251, 47);
             panel4.Name = "panel4";
@@ -220,12 +228,51 @@
             // 
             groupBox2.Controls.Add(dgvPackages);
             groupBox2.Dock = DockStyle.Fill;
-            groupBox2.Location = new Point(0, 0);
+            groupBox2.Location = new Point(0, 77);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(549, 403);
+            groupBox2.Size = new Size(549, 326);
             groupBox2.TabIndex = 8;
             groupBox2.TabStop = false;
             groupBox2.Text = "Các gói tập hiện có";
+            // 
+            // groupBox3
+            // 
+            groupBox3.Controls.Add(button1);
+            groupBox3.Controls.Add(txtSearch);
+            groupBox3.Controls.Add(btnSearch);
+            groupBox3.Dock = DockStyle.Top;
+            groupBox3.Location = new Point(0, 0);
+            groupBox3.Name = "groupBox3";
+            groupBox3.Size = new Size(549, 77);
+            groupBox3.TabIndex = 9;
+            groupBox3.TabStop = false;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(442, 20);
+            button1.Name = "button1";
+            button1.Size = new Size(86, 37);
+            button1.TabIndex = 5;
+            button1.Text = "Hiện tất cả";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(20, 26);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(278, 23);
+            txtSearch.TabIndex = 4;
+            // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(331, 20);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(80, 25);
+            btnSearch.TabIndex = 3;
+            btnSearch.Text = "Tìm kiếm";
+            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
             // 
             // panel3
             // 
@@ -256,6 +303,17 @@
             label5.Text = "Thông tin gói tập";
             label5.TextAlign = ContentAlignment.MiddleCenter;
             // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Franklin Gothic Demi Cond", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
+            label6.ForeColor = SystemColors.MenuHighlight;
+            label6.Location = new Point(15, 20);
+            label6.Name = "label6";
+            label6.Size = new Size(201, 37);
+            label6.TabIndex = 14;
+            label6.Text = "FITNESS CENTER";
+            // 
             // PackageForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -272,6 +330,8 @@
             panel1.ResumeLayout(false);
             panel4.ResumeLayout(false);
             groupBox2.ResumeLayout(false);
+            groupBox3.ResumeLayout(false);
+            groupBox3.PerformLayout();
             panel3.ResumeLayout(false);
             panel2.ResumeLayout(false);
             ResumeLayout(false);
@@ -299,5 +359,10 @@
         private Panel panel4;
         private GroupBox groupBox2;
         private Label label5;
+        private GroupBox groupBox3;
+        private Button button1;
+        private TextBox txtSearch;
+        private Button btnSearch;
+        private Label label6;
     }
 }

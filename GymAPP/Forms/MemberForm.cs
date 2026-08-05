@@ -23,7 +23,7 @@ namespace GymAPP.Forms
             //khi sự kiện cell click xảy ra hãy thực hiện thêm hành động này.
             dgvMember.CellClick += dgvMember_CellClick;
 
-           
+
             ClearForm();
 
 
@@ -86,26 +86,26 @@ namespace GymAPP.Forms
 
             if (string.IsNullOrWhiteSpace(name))
             {
-                error = "Full Name không được để trống.";
+                error = "Tên của Hội viên không được để trống.";
                 return false;
             }
 
             if (string.IsNullOrWhiteSpace(phone))
             {
-                error = "Phone không được để trống.";
+                error = "Số điện thoại không được để trống.";
                 return false;
             }
 
             if (!int.TryParse(txtDoB.Text.Trim(), out var dob))
             {
-                error = "DoB phải là số (ví dụ 2003).";
+                error = "Năm sinh phải là số (ví dụ 2003).";
                 return false;
             }
 
-            int yearNow = DateTime.Now.Year;
-            if (dob < 1900 || dob > yearNow)
+            
+            if (dob < 1960 || dob > 2020)
             {
-                error = $"DoB phải trong khoảng 1900 - {yearNow}.";
+                error = $"Năm sinh phải trong khoảng 1900 - 2020.";
                 return false;
             }
 
@@ -223,6 +223,37 @@ namespace GymAPP.Forms
                 //Handled: đã được xử lí
                 e.Handled = true; //chặn không cho hiện lên màn, e: đối tượng chứa info sự kiện
             }
+        }
+
+        private async void btnSearch_Click(object sender, EventArgs e)
+        {
+            var keyword = txtSearch.Text.Trim();
+            var results = await _service.SearchAsync(keyword);
+
+            dgvMember.DataSource = null;
+            dgvMember.DataSource = results;
+
+            dgvMember.Columns["MemberId"].HeaderText = "Mã hội viên";
+            dgvMember.Columns["FullName"].HeaderText = "Họ tên";
+            dgvMember.Columns["Phone"].HeaderText = "Số điện thoại";
+            dgvMember.Columns["DoB"].HeaderText = "Năm sinh";
+            dgvMember.Columns["JoinDate"].HeaderText = "Ngày tham gia";
+
+            dgvMember.Columns["JoinDate"].DefaultCellStyle.Format = "dd/MM/yyyy";
+        }
+
+        private async void button1_Click(object sender, EventArgs e)
+        {
+            dgvMember.DataSource = null;
+            dgvMember.DataSource = await _service.GetAllAsync();
+
+            dgvMember.Columns["MemberId"].HeaderText = "Mã hội viên";
+            dgvMember.Columns["FullName"].HeaderText = "Họ tên";
+            dgvMember.Columns["Phone"].HeaderText = "Số điện thoại";
+            dgvMember.Columns["DoB"].HeaderText = "Năm sinh";
+            dgvMember.Columns["JoinDate"].HeaderText = "Ngày tham gia";
+
+            dgvMember.Columns["JoinDate"].DefaultCellStyle.Format = "dd/MM/yyyy";
         }
     }
 }

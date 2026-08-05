@@ -12,11 +12,20 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="6.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="6.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="6.0.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+	  <!--Thêm package để đọc file App.config. -->
+	  <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
   </ItemGroup>
-
+	
+    <!--App.config được copy vào output khi build.-->
+	<ItemGroup>
+		<None Update="App.config"> <!--Chỉ định file App.config-->
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory> <!--Copy file vào output khi file thay đổi-->
+		</None>
+	</ItemGroup>
+	
 </Project>

@@ -14,12 +14,28 @@ namespace GymDAL
         public DbSet<TrainingSession> TrainingSessions => Set<TrainingSession>();
         //public DbSet<AdminAccount> AdminAccounts => Set<AdminAccount>();
 
+        
+    public GymDbContext() : base()
+    {
+            this.Database.EnsureCreated();
+        }
+
+
+    public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
+    {
+    }
+
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlServer(
-               "Server=localhost;Database=GymDB;Trusted_Connection=True;TrustServerCertificate=True;"
-               );
+
+            string connectionString = System.Configuration.ConfigurationManager
+    .ConnectionStrings["GymConnectionString"]?
+    .ConnectionString
+    ?? "Data Source=GymDB.db";
+
+            optionsBuilder.UseSqlite(connectionString);
+
         }
 
 
@@ -46,18 +62,7 @@ namespace GymDAL
                 .OnDelete(DeleteBehavior.Restrict);
 
 
-            /*modelBuilder.Entity<AdminAccount>()
-            .HasIndex(x => x.Username)
-            .IsUnique();
-
-            modelBuilder.Entity<AdminAccount>().HasData(new AdminAccount
-            {
-                AdminAccountId = 1,
-                Username = "admin",
-                PasswordHash = "8D969EEF6ECAD3C29A3A629280E686CF0C3F5D5A86AFF3CA12020C923ADC6C92",
-                IsActive = true,
-                Role = "Admin"
-            });*/
+            
 
         }
 

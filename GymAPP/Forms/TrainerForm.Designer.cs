@@ -44,32 +44,38 @@
             label1 = new Label();
             groupBox2 = new GroupBox();
             groupBox3 = new GroupBox();
+            groupBox4 = new GroupBox();
+            button1 = new Button();
+            txtSearch = new TextBox();
+            btnSearch = new Button();
+            label5 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvTrainer).BeginInit();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
+            groupBox4.SuspendLayout();
             SuspendLayout();
             // 
             // txtName
             // 
-            txtName.Location = new Point(138, 136);
+            txtName.Location = new Point(107, 178);
             txtName.Name = "txtName";
-            txtName.Size = new Size(71, 23);
+            txtName.Size = new Size(115, 23);
             txtName.TabIndex = 0;
             // 
             // txtPhone
             // 
-            txtPhone.Location = new Point(138, 212);
+            txtPhone.Location = new Point(107, 254);
             txtPhone.Name = "txtPhone";
-            txtPhone.Size = new Size(71, 23);
+            txtPhone.Size = new Size(115, 23);
             txtPhone.TabIndex = 1;
             txtPhone.KeyPress += txtPhone_KeyPress;
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(138, 284);
+            txtEmail.Location = new Point(107, 326);
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(71, 23);
+            txtEmail.Size = new Size(115, 23);
             txtEmail.TabIndex = 2;
             // 
             // btnAdd
@@ -104,7 +110,7 @@
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(373, 34);
+            btnClear.Location = new Point(76, 393);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(76, 40);
             btnClear.TabIndex = 6;
@@ -117,25 +123,28 @@
             dgvTrainer.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTrainer.BackgroundColor = SystemColors.ControlLight;
             dgvTrainer.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTrainer.Location = new Point(18, 31);
+            dgvTrainer.Dock = DockStyle.Fill;
+            dgvTrainer.Location = new Point(3, 19);
             dgvTrainer.Name = "dgvTrainer";
             dgvTrainer.RowTemplate.Height = 25;
-            dgvTrainer.Size = new Size(493, 293);
+            dgvTrainer.Size = new Size(531, 238);
             dgvTrainer.TabIndex = 7;
             // 
             // txtId
             // 
-            txtId.Location = new Point(138, 68);
+            txtId.Location = new Point(107, 110);
             txtId.Name = "txtId";
             txtId.ReadOnly = true;
-            txtId.Size = new Size(71, 23);
+            txtId.Size = new Size(115, 23);
             txtId.TabIndex = 8;
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(label5);
             groupBox1.Controls.Add(label4);
             groupBox1.Controls.Add(label3);
             groupBox1.Controls.Add(label2);
+            groupBox1.Controls.Add(btnClear);
             groupBox1.Controls.Add(label1);
             groupBox1.Controls.Add(txtId);
             groupBox1.Controls.Add(txtName);
@@ -152,7 +161,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(44, 292);
+            label4.Location = new Point(25, 334);
             label4.Name = "label4";
             label4.Size = new Size(36, 15);
             label4.TabIndex = 12;
@@ -161,7 +170,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(44, 215);
+            label3.Location = new Point(25, 257);
             label3.Name = "label3";
             label3.Size = new Size(76, 15);
             label3.TabIndex = 11;
@@ -170,7 +179,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(44, 151);
+            label2.Location = new Point(25, 181);
             label2.Name = "label2";
             label2.Size = new Size(64, 15);
             label2.TabIndex = 10;
@@ -179,7 +188,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(44, 72);
+            label1.Location = new Point(25, 114);
             label1.Name = "label1";
             label1.Size = new Size(48, 15);
             label1.TabIndex = 9;
@@ -190,7 +199,6 @@
             groupBox2.Controls.Add(btnUpdate);
             groupBox2.Controls.Add(btnAdd);
             groupBox2.Controls.Add(btnDelete);
-            groupBox2.Controls.Add(btnClear);
             groupBox2.Dock = DockStyle.Bottom;
             groupBox2.Location = new Point(263, 351);
             groupBox2.Name = "groupBox2";
@@ -203,12 +211,62 @@
             // 
             groupBox3.Controls.Add(dgvTrainer);
             groupBox3.Dock = DockStyle.Fill;
-            groupBox3.Location = new Point(263, 0);
+            groupBox3.Location = new Point(263, 91);
             groupBox3.Name = "groupBox3";
-            groupBox3.Size = new Size(537, 351);
+            groupBox3.Size = new Size(537, 260);
             groupBox3.TabIndex = 11;
             groupBox3.TabStop = false;
             groupBox3.Text = "Danh sách Huấn luyện viên ";
+            // 
+            // groupBox4
+            // 
+            groupBox4.Controls.Add(button1);
+            groupBox4.Controls.Add(txtSearch);
+            groupBox4.Controls.Add(btnSearch);
+            groupBox4.Dock = DockStyle.Top;
+            groupBox4.Location = new Point(263, 0);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(537, 91);
+            groupBox4.TabIndex = 12;
+            groupBox4.TabStop = false;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(439, 34);
+            button1.Name = "button1";
+            button1.Size = new Size(86, 37);
+            button1.TabIndex = 8;
+            button1.Text = "Hiện tất cả";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(31, 22);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(278, 23);
+            txtSearch.TabIndex = 7;
+            // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(333, 22);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(80, 25);
+            btnSearch.TabIndex = 6;
+            btnSearch.Text = "Tìm kiếm";
+            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Franklin Gothic Demi Cond", 21.75F, FontStyle.Regular, GraphicsUnit.Point);
+            label5.ForeColor = SystemColors.MenuHighlight;
+            label5.Location = new Point(25, 29);
+            label5.Name = "label5";
+            label5.Size = new Size(201, 37);
+            label5.TabIndex = 13;
+            label5.Text = "FITNESS CENTER";
             // 
             // TrainerForm
             // 
@@ -218,6 +276,7 @@
             ClientSize = new Size(800, 450);
             Controls.Add(groupBox3);
             Controls.Add(groupBox2);
+            Controls.Add(groupBox4);
             Controls.Add(groupBox1);
             Name = "TrainerForm";
             Text = "TrainerForm";
@@ -227,6 +286,8 @@
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
             groupBox3.ResumeLayout(false);
+            groupBox4.ResumeLayout(false);
+            groupBox4.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -248,5 +309,10 @@
         private Label label1;
         private GroupBox groupBox2;
         private GroupBox groupBox3;
+        private GroupBox groupBox4;
+        private Button button1;
+        private TextBox txtSearch;
+        private Button btnSearch;
+        private Label label5;
     }
 }
